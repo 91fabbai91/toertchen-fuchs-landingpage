@@ -5,7 +5,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Netlify](https://img.shields.io/badge/Hosted_on-Netlify-00C7B7?logo=netlify&logoColor=white)](https://www.netlify.com/)
 [![Code Style: Prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg)](https://prettier.io/)
-[![Dependabot Enabled](https://img.shields.io/badge/Dependabot-enabled-blue?logo=dependabot&logoColor=white)](https://github.com/dependabot)
+[![Renovate Enabled](https://img.shields.io/badge/Renovate-enabled-1A1F6C?logo=renovate&logoColor=white)](https://github.com/renovatebot/renovate)
 
 > **"Schlaue Pfade, süße Momente"** — An outdoor sweet geocaching project. Discover hidden treats along outdoor trails, scan location QR codes, share stories with photos, and bake the original TörtchenFuchs cinnamon rolls at home.
 
@@ -57,7 +57,7 @@ TörtchenFuchs blends outdoor exploration (similar to geocaching) with baking cr
 | **Forms & Serverless**   | [Netlify](https://www.netlify.com/)                                                                    | Netlify Forms (AJAX multipart) & Netlify Functions for telemetry    |
 | **Client Compression**   | Canvas & `ImageBitmap`                                                                                 | Resizes 10–20 MB smartphone camera photos to ~300–600 KB in browser |
 | **Typography**           | Local WOFF2                                                                                            | Self-hosted _Outfit_ & _Plus Jakarta Sans_                          |
-| **Git Hooks & CI**       | [Husky](https://typicode.github.io/husky/) & [lint-staged](https://github.com/lint-staged/lint-staged) | Auto-format & typecheck on commit; Dependabot for updates           |
+| **Git Hooks & CI**       | [Husky](https://typicode.github.io/husky/) & [lint-staged](https://github.com/lint-staged/lint-staged) | Auto-format & typecheck on commit; Renovate for updates             |
 
 ---
 
@@ -225,8 +225,6 @@ The site is configured for zero-config deployment on [Netlify](https://www.netli
 
 ```text
 toertchen-fuchs-landingpage/
-├── .github/
-│   └── dependabot.yml           # Weekly automated npm dependency checks
 ├── .husky/
 │   └── pre-commit               # Git pre-commit hook (lint-staged & tsc)
 ├── netlify/
@@ -255,6 +253,7 @@ toertchen-fuchs-landingpage/
 ├── recipe.html                  # Cinnamon roll recipe & folding guide
 ├── netlify.toml                 # Netlify build, redirects, security & caching headers
 ├── package.json                 # Dependencies, scripts, and lint-staged config
+├── renovate.json                # Weekly grouped npm dependency updates
 ├── tsconfig.json                # TypeScript compiler configuration
 └── vite.config.ts               # Multi-page Vite configuration
 ```
@@ -272,9 +271,9 @@ Pre-commit checks are powered by [Husky](https://typicode.github.io/husky/) and 
 
 If any type errors are detected, the commit is blocked to prevent broken code from entering the repository.
 
-### Dependency Management (Dependabot)
+### Dependency Management (Renovate)
 
-Configured via [`.github/dependabot.yml`](file:///home/fabian/devel/toertchen-fuchs-landingpage/.github/dependabot.yml) to perform weekly security and version checks for npm dependencies with standard `chore(deps)` commit conventions.
+Configured via [`renovate.json`](renovate.json) to group all weekly npm dependency updates (including major versions) into a single PR with standard `chore(deps)` commit conventions.
 
 ### Code Style & Formatting
 
